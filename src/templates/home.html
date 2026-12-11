@@ -1,0 +1,326 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, book_btn, svc_card, doc_card, review, cta_block, locations with context %}
+{% block head %}
+<link rel="preload" as="image" href="{{ url('/assets/video/hero_bg_video-poster.webp') }}" fetchpriority="high">
+{% endblock %}
+{% block main %}
+{% set mp = BR.medpractice %}{% set dn = BR.dentistry %}
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow">Медична практика та стоматологія у Коломиї</span>
+        <h1 class="hero__title">Здоров’я всієї родини — <em>в одному центрі</em></h1>
+        <p class="hero__lead">«Медлюкс» — це повний цикл медичної допомоги: від діагностики та аналізів до лікування, без потреби шукати різні установи. Лікування зубів і ендоскопія — також уві сні, під наглядом анестезіолога.</p>
+        <div class="hero__actions">
+          {{ book_btn('Записатися на прийом', cls='btn--lg') }}
+          <a class="btn btn--outline btn--lg" href="#directions">Обрати напрям</a>
+        </div>
+        <div class="hero__phones">
+          <a class="hero__phone" href="{{ mp.phone_href }}"><small>Медична практика</small><strong>{{ mp.phone }}</strong></a>
+          <a class="hero__phone" href="{{ dn.phone_href }}"><small>Стоматологія</small><strong>{{ dn.phone }}</strong></a>
+        </div>
+      </div>
+      <div class="hero__media">
+        <div class="media-leaf">
+          <video muted loop playsinline preload="none" poster="{{ url('/assets/video/hero_bg_video-poster.webp') }}" data-src="{{ url('/assets/video/hero_bg_video.mp4') }}" aria-label="Відеоогляд клініки «Медлюкс»"></video>
+          <button class="video-toggle" type="button" aria-label="Зупинити відео" hidden>{{ ico('pause', 'i-pause') }}{{ ico('play', 'i-play') }}</button>
+        </div>
+        <div class="media-badge media-badge--tl">
+          <span class="media-badge__icon">{{ ico('moon') }}</span>
+          <span><b>Лікування уві сні</b><small>під контролем анестезіолога</small></span>
+        </div>
+        <div class="media-badge media-badge--br">
+          <span class="media-badge__icon">{{ ico('flask') }}</span>
+          <span><b>Власні лабораторії</b><small>аналізи — без пошуку лабораторій</small></span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong data-count="3">3</strong><span>клініки «Медлюкс»</span></div>
+      <div class="hero-stat"><strong data-count="{{ svc_list('medpractice')|length }}">{{ svc_list('medpractice')|length }}</strong><span>медичних напрямів</span></div>
+      <div class="hero-stat"><strong data-count="{{ svc_list('dentistry')|length }}">{{ svc_list('dentistry')|length }}</strong><span>напрямів стоматології</span></div>
+      <div class="hero-stat"><strong data-count="26">26</strong><span>років досвіду стоматології</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIRECTIONS ============ -->
+<section class="section section--tight" id="directions">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">Два напрями — одна команда</span>
+        <h2 class="h2">З чим ми можемо допомогти</h2>
+      </div>
+      <p>Оберіть напрям, щоб побачити послуги, лікарів і ціни. Не знаєте, до кого звернутися? Залиште заявку — адміністратор підкаже.</p>
+    </div>
+    <div class="directions">
+      <article class="direction direction--med reveal">
+        <img class="direction__bg" src="{{ url('/assets/img/tree.svg') }}" alt="" aria-hidden="true" loading="lazy" width="224" height="224">
+        <div class="direction__top">
+          <span class="direction__label">{{ ico('stethoscope') }} Медична практика</span>
+          <h3>Діагностика, лікування та хірургія одного дня</h3>
+          <p>Сучасна діагностика та ефективне лікування для всієї родини. Консультації профільних лікарів, УЗД, ендоскопія, власні лабораторії.</p>
+        </div>
+        <ul class="direction__list">
+          {% for sv in svc_list('medpractice') %}<li><a href="{{ url(sv.url) }}">{{ sv.name }}</a></li>{% endfor %}
+        </ul>
+        <div class="direction__foot">
+          <div class="direction__meta"><a href="{{ mp.phone_href }}">{{ mp.phone }}</a><span>вул. Бачинського, 3 · вул. Шевченка, 35</span></div>
+          <div class="direction__btns">
+            <a class="btn btn--light" href="{{ url('/medpractice/about/') }}">Детальніше {{ ico('arrow-right', 'ico--arrow') }}</a>
+          </div>
+        </div>
+      </article>
+      <article class="direction direction--dent reveal" style="--d:.1s">
+        <img class="direction__bg" src="{{ url('/assets/img/tree.svg') }}" alt="" aria-hidden="true" loading="lazy" width="224" height="224">
+        <div class="direction__top">
+          <span class="direction__label">{{ ico('tooth') }} Стоматологія</span>
+          <h3>Від профілактики й гігієни — до імплантації та протезування</h3>
+          <p>Лікування зубів у дорослих і дітей: цифрова діагностика, робота з мікроскопом, лікування уві сні.</p>
+        </div>
+        <ul class="direction__list">
+          {% for sv in svc_list('dentistry') %}<li><a href="{{ url(sv.url) }}">{{ sv.name }}</a></li>{% endfor %}
+        </ul>
+        <div class="direction__foot">
+          <div class="direction__meta"><a href="{{ dn.phone_href }}">{{ dn.phone }}</a><span>вул. Шевченка, 35</span></div>
+          <div class="direction__btns">
+            <a class="btn btn--green" href="{{ url('/dentistry/about/') }}">Детальніше {{ ico('arrow-right', 'ico--arrow') }}</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADVANTAGES (BENTO) ============ -->
+<section class="section section--bg">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">Чому «Медлюкс»</span>
+        <h2 class="h2">Комфорт, безпека та точність на кожному етапі</h2>
+      </div>
+      <p>Те, що робить лікування в «Медлюкс» спокійним і передбачуваним — для дорослих і дітей.</p>
+    </div>
+    <div class="bento">
+      <article class="bento__item bento__item--feature reveal">
+        <div class="bento__img">{{ img('img/index/sedation-monitor.webp', 'Монітор пацієнта під час лікування під медикаментозним сном', sizes='(max-width: 1080px) 100vw, 60vw') }}</div>
+        <div class="bento__body">
+          <span class="eyebrow eyebrow--light">Лікування уві сні</span>
+          <h3>Без болю, стресу й тривоги — під наглядом анестезіолога</h3>
+          <p>Ендоскопічні обстеження (гастроскопія, колоноскопія) та лікування зубів у дорослих і дітей — під медикаментозним сном. Анестезіолог постійно контролює всі життєво важливі показники.</p>
+          <div class="chip-row">
+            <a class="btn btn--light btn--sm" href="{{ url('/dentistry/sedation_narcosis/') }}">Зуби уві сні {{ ico('arrow-right', 'ico--arrow') }}</a>
+            <a class="btn btn--ghost-light btn--sm" href="{{ url('/medpractice/endoscopy/') }}">Ендоскопія уві сні {{ ico('arrow-right', 'ico--arrow') }}</a>
+          </div>
+        </div>
+      </article>
+      <article class="bento__item bento__item--w5 reveal" style="--d:.06s">
+        <span class="bento__icon">{{ ico('calendar-check') }}</span>
+        <h3>Хірургія одного дня</h3>
+        <p>Малоінвазивні втручання в проктології, гінекології та інших напрямах — і повернення додому в день операції, без тривалого перебування в стаціонарі.</p>
+        <a class="link-arrow" href="{{ url('/medpractice/surgery/') }}">Про хірургію {{ ico('arrow-right') }}</a>
+      </article>
+      <article class="bento__item bento__item--w5 bento__item--mint reveal" style="--d:.12s">
+        <span class="bento__icon" style="background:#fff">{{ ico('home') }}</span>
+        <h3>Лікар на дім</h3>
+        <p>УЗД та ЕКГ-діагностика, встановлення холтерівського монітора і забір крові для аналізів — у вас вдома. Зручно, якщо пересуватися складно.</p>
+        <a class="link-arrow" href="{{ mp.phone_href }}">Викликати: {{ mp.phone }} {{ ico('arrow-right') }}</a>
+      </article>
+      <article class="bento__item bento__item--w4 reveal">
+        <span class="bento__num">4 етапи</span>
+        <h3>Стерилізації інструментів</h3>
+        <p>Очищення, дезінфекція, упаковка й автоклавування на обладнанні MELAG, Sirona та Miele — з цифровим контролем у MELAtrace. Окремий наконечник для кожного пацієнта.</p>
+      </article>
+      <article class="bento__item bento__item--w4 bento__item--dark reveal" style="--d:.06s">
+        <span class="bento__num" style="color:#fff">3D</span>
+        <h3>Цифровий протокол</h3>
+        <p>Комп’ютерна томографія, ортопантомограма, 3 інтраоральні сканери Primescan Sirona та 3SHAPE TRIOS — замість зліпків: швидко, точно, зручно.</p>
+      </article>
+      <article class="bento__item bento__item--w4 reveal" style="--d:.12s">
+        <span class="bento__num">4</span>
+        <h3>Стоматологічні мікроскопи</h3>
+        <p>Усі лікарі, включно з гігієністами, працюють у бінокулярах ExamVision, ADMETEC, SWAROVSKI та ZEISS — якість починається з деталей.</p>
+      </article>
+      <article class="bento__item bento__item--w6 bento__item--split reveal">
+        <div>
+          <span class="bento__icon">{{ ico('flask') }}</span>
+          <h3>Власні діагностичні лабораторії</h3>
+          <p>Широкий спектр аналізів з оперативними результатами. Можливий забір зразків на дому, а лікарі пояснять результати на консультації.</p>
+          <a class="link-arrow" href="{{ S.lab_url }}" target="_blank" rel="noopener">Сайт лабораторії {{ ico('external') }}</a>
+        </div>
+        <figure>{{ img('/media/photos_about_medpractice/gallery-5.webp', 'Забір крові в «Медлюкс»', sizes='(max-width: 640px) 100vw, 260px') }}</figure>
+      </article>
+      <article class="bento__item bento__item--w6 bento__item--split reveal" style="--d:.06s">
+        <div>
+          <span class="bento__icon">{{ ico('users') }}</span>
+          <h3>Усе в одному центрі</h3>
+          <p>Повний цикл — від діагностики та аналізів до лікування. Лікарі працюють у злагодженій команді, а вузькоспеціалізовані фахівці з інших медичних центрів консультують у нас.</p>
+          <a class="link-arrow" href="{{ url('/medpractice/doctors/') }}">Наша команда {{ ico('arrow-right') }}</a>
+        </div>
+        <figure>{{ img('/media/photos_about_medpractice/gallery-1.webp', 'Команда «Медлюкс»', sizes='(max-width: 640px) 100vw, 260px') }}</figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICES ============ -->
+<section class="section">
+  <div class="container">
+    <div class="price-teaser">
+      <div class="price-teaser__aside reveal">
+        <span class="eyebrow">Прозорі ціни</span>
+        <h2 class="h2">Вартість відома ще до візиту</h2>
+        <p class="lead muted">Ціни на всі послуги опубліковані на сайті — оберіть напрям і подивіться повний прайс.</p>
+        <div class="chip-row">
+          <a class="btn btn--green" href="{{ url('/medpractice/prices/') }}">Ціни медпрактики {{ ico('arrow-right', 'ico--arrow') }}</a>
+          <a class="btn btn--outline" href="{{ url('/dentistry/prices/') }}">Ціни стоматології</a>
+        </div>
+      </div>
+      <ul class="price-lines reveal" style="--d:.08s">
+        {% for p in home_prices %}
+        <li><a href="{{ url(p.url) }}">
+          <span class="price-lines__name">{{ p.label }}</span>
+          <span class="price-lines__cat">{{ BR[p.branch].name }} · {{ p.cat }}</span>
+          <span class="price-lines__val">{{ p.value }}</span>
+        </a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section class="section band">
+  <img class="band__tree" src="{{ url('/assets/img/tree.svg') }}" alt="" aria-hidden="true" loading="lazy" width="224" height="224">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow eyebrow--light">Як записатися</span>
+        <h2 class="h2">Три кроки до прийому</h2>
+      </div>
+      <p>Не потрібно знати, до якого лікаря йти, — допоможемо визначитися під час дзвінка.</p>
+    </div>
+    <ol class="steps" style="list-style:none;margin:0;padding:0">
+      <li class="step reveal"><span class="step__n">01</span><h3>Залиште заявку</h3><p>Онлайн-форма займає менше хвилини. Або зателефонуйте: {{ mp.phone }} (медпрактика), {{ dn.phone }} (стоматологія).</p></li>
+      <li class="step reveal" style="--d:.08s"><span class="step__n">02</span><h3>Адміністратор зв’яжеться з вами</h3><p>Уточнить, що турбує, підбере лікаря та зручний час візиту.</p></li>
+      <li class="step reveal" style="--d:.16s"><span class="step__n">03</span><h3>Прийом у клініці</h3><p>Діагностика, аналізи й лікування — в одному центрі, а за потреби — консультація щодо результатів.</p></li>
+    </ol>
+    <div class="mt-l">{{ book_btn('Записатися на прийом', cls='btn--lg') }}</div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="section" data-rail>
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">Команда</span>
+        <h2 class="h2">Лікарі, які пояснюють людською мовою</h2>
+      </div>
+      <div class="flex-between">
+        <p style="margin:0;flex:1 1 260px">Професіонали з багаторічним досвідом, які постійно навчаються в Україні та за кордоном.</p>
+        <div class="rail-controls">
+          <button class="icon-btn" type="button" data-rail-prev aria-label="Попередні лікарі">{{ ico('arrow-left') }}</button>
+          <button class="icon-btn" type="button" data-rail-next aria-label="Наступні лікарі">{{ ico('arrow-right') }}</button>
+        </div>
+      </div>
+    </div>
+    <div class="team-rail">
+      {% for m in home_team %}{{ doc_card(m) }}{% endfor %}
+    </div>
+    <div class="chip-row mt-m">
+      <a class="btn btn--green" href="{{ url('/medpractice/doctors/') }}">Лікарі медпрактики {{ ico('arrow-right', 'ico--arrow') }}</a>
+      <a class="btn btn--outline" href="{{ url('/dentistry/doctors/') }}">Стоматологи</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="section section--bg">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">Відгуки пацієнтів</span>
+        <h2 class="h2">Що кажуть про «Медлюкс»</h2>
+      </div>
+      <div role="tablist" class="tabs" aria-label="Відгуки за напрямом">
+        <button role="tab" id="rv-t1" aria-controls="rv-p1" aria-selected="true" type="button">Медична практика</button>
+        <button role="tab" id="rv-t2" aria-controls="rv-p2" aria-selected="false" tabindex="-1" type="button">Стоматологія</button>
+      </div>
+    </div>
+    <div role="tabpanel" id="rv-p1" aria-labelledby="rv-t1" class="reviews">
+      {% for r in about.medpractice.reviews %}{{ review(r, 'medpractice') }}{% endfor %}
+    </div>
+    <div role="tabpanel" id="rv-p2" aria-labelledby="rv-t2" class="reviews" hidden>
+      {% for r in about.dentistry.reviews %}{{ review(r, 'dentistry') }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">Простір клініки</span>
+        <h2 class="h2">Сучасно, світло й по-домашньому затишно</h2>
+      </div>
+      <p>Сучасний медичний центр у самому серці Коломиї: ліфт, дитячий простір, новітнє обладнання.</p>
+    </div>
+    {% set gal = [about.medpractice.gallery[1], about.dentistry.gallery[2], about.medpractice.gallery[6], about.dentistry.gallery[0], about.medpractice.gallery[5], about.dentistry.gallery[4], about.medpractice.gallery[8], about.dentistry.gallery[10]] %}
+    <div class="mosaic">
+      {% for g in gal %}<a href="{{ imgsrc(g.src) }}" data-lightbox="home">{{ img(g.src, g.alt if g.alt != 'Фото стоматології Медлюкс' else 'Стоматологія «Медлюкс»', sizes='(max-width: 860px) 50vw, 25vw') }}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--bg">
+  <div class="container">
+    <div class="split split--top">
+      <div class="section-head" style="margin:0">
+        <span class="eyebrow">Часті запитання</span>
+        <h2 class="h2">Коротко про головне</h2>
+        <p>Не знайшли відповіді? Зателефонуйте — адміністратори з радістю допоможуть.</p>
+        <div><a class="btn btn--outline" href="{{ url('/contacts/') }}">Усі контакти</a></div>
+      </div>
+      {% set faq = [
+        ('Як записатися на прийом?', 'Залиште заявку на сайті — адміністратор зв’яжеться з вами найближчим часом. Або зателефонуйте: медична практика — ' ~ mp.phone ~ ', стоматологія — ' ~ dn.phone ~ '.'),
+        ('Чи можна лікувати зуби уві сні?', 'Так. У стоматології «Медлюкс» лікування під медикаментозним сном (седацією) проводиться під контролем анестезіолога — і для дорослих, і для дітей. Перед процедурою анестезіолог оцінює стан здоров’я пацієнта.'),
+        ('Чи можна пройти гастроскопію або колоноскопію уві сні?', 'Так. Гастроскопія, сигмоскопія, колоноскопія та інші ендоскопічні дослідження виконуються на обладнанні OLYMPUS із застосуванням медикаментозного сну під наглядом досвідченого анестезіолога.'),
+        ('Чи можна викликати лікаря додому?', 'Так. Наші спеціалісти можуть провести вдома УЗД та ЕКГ-діагностику, встановити холтерівський монітор і забрати зразки крові для аналізів. Замовити послугу можна за телефоном ' ~ mp.phone ~ '.'),
+        ('Де здати аналізи?', '«Медлюкс» має власні сучасні лабораторії — шукати лабораторію не потрібно. Можливий забір зразків на дому. Детальніше — на сайті лабораторії medluks.ua.'),
+        ('Скільки коштує консультація?', 'Наприклад, первинна консультація гастроентеролога — ' ~ home_prices[0].value ~ ', первинний гінекологічний прийом — ' ~ home_prices[1].value ~ ', консультація стоматолога — ' ~ home_prices[6].value ~ '. Ціни на всі послуги — на сторінках прайсів медпрактики та стоматології.'),
+        ('Де ви знаходитесь?', 'Медична практика — м. Коломия, вул. Бачинського, 3 та вул. Шевченка, 35. Стоматологія — вул. Шевченка, 35. Також «Медлюкс» має філію в Івано-Франківську: вул. Січових Стрільців, 70.')
+      ] %}
+      <div class="faq">
+        {% for q, a in faq %}
+        <details{% if loop.first %} open{% endif %}><summary>{{ q }}<span class="plus" aria-hidden="true"></span></summary><div class="faq__a"><p>{{ a }}</p></div></details>
+        {% endfor %}
+      </div>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for q, a in faq %}{"@type":"Question","name":{{ q|tojson_ }},"acceptedAnswer":{"@type":"Answer","text":{{ a|tojson_ }}}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATIONS ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">Контакти</span>
+        <h2 class="h2">Чекаємо на вас у Коломиї</h2>
+      </div>
+      <p>Телефонуйте, пишіть у Viber або приходьте — адреси й графік роботи кожного напряму нижче.</p>
+    </div>
+    {{ locations('medpractice') }}
+  </div>
+</section>
+
+{{ cta_block(None, 'Подбайте про здоров’я вже сьогодні') }}
+{% endblock %}

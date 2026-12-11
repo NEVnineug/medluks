@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, book_btn, cta_block, locations, lead_form, breadcrumbs with context %}
+{% block main %}
+<section class="phero phero--simple">
+  <div class="container">
+    <div class="phero__copy">
+      {{ breadcrumbs([('Контакти', None)]) }}
+      <h1 class="phero__title">Контакти <span>«Медлюкс»</span></h1>
+      <p class="phero__lead">Телефони, адреси та графік роботи медичної практики й стоматології в Коломиї, а також філії в Івано-Франківську.</p>
+    </div>
+  </div>
+</section>
+<section class="section section--flush">
+  <div class="container">
+    {{ locations('medpractice') }}
+  </div>
+</section>
+<section class="section section--bg">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Як дістатися</span><h2 class="h2">Ми на мапі</h2></div>
+    <div class="locations">
+      {% set maps = [(BR.medpractice.full, BR.medpractice.addresses[0]), (BR.medpractice.full + ' · ' + BR.dentistry.full, BR.medpractice.addresses[1]), ('«Медлюкс» в Івано-Франківську', {'street': S.frankivsk.street, 'city': S.frankivsk.city, 'map': S.frankivsk.map, 'embed': None})] %}
+      {% for name, ad in maps %}
+      <div class="stack" {% if loop.last %}id="frankivsk"{% endif %}>
+        {% if ad.embed %}
+        <div class="map-embed" data-map="{{ ad.embed }}" data-title="{{ name }}, {{ ad.street }} на мапі">
+          <div class="map-embed__placeholder">{{ ico('pin') }}<p>{{ ad.street }}</p><button class="btn btn--green btn--sm" type="button">Показати мапу</button></div>
+        </div>
+        {% else %}
+        <a class="map-embed" href="{{ ad.map }}" target="_blank" rel="noopener" style="display:block">
+          <div class="map-embed__placeholder">{{ ico('pin') }}<p>{{ ad.street }}, {{ ad.city }}</p><span class="btn btn--green btn--sm">Відкрити в Google Maps</span></div>
+        </a>
+        {% endif %}
+        <div><b style="color:var(--ink)">{{ ad.street }}</b><br><span class="muted">{{ name }}</span><br><a class="link-arrow" href="{{ ad.map }}" target="_blank" rel="noopener">Прокласти маршрут {{ ico('arrow-up-right') }}</a></div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="muted mt-m">Email: <a href="mailto:{{ S.email }}">{{ S.email }}</a></p>
+  </div>
+</section>
+{{ cta_block(None, 'Запишіться онлайн') }}
+{% endblock %}

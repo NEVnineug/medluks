@@ -1,0 +1,290 @@
+{
+  "site_url": "https://medluks.com",
+  "name": "Медлюкс",
+  "legal_name": "Медична практика та стоматологія «Медлюкс»",
+  "email": "medpractice@medluks.com",
+  "lab_url": "https://medluks.ua",
+  "branches": {
+    "medpractice": {
+      "name": "Медична практика",
+      "short": "Медпрактика",
+      "full": "Медична практика «Медлюкс»",
+      "abbr": "МП «Медлюкс»",
+      "phone": "0 800 330 900",
+      "phone_href": "tel:+380800330900",
+      "viber": "viber://chat?number=%2B380680073994",
+      "instagram": "https://www.instagram.com/medluks.kolomyia/",
+      "facebook": "https://www.facebook.com/profile.php?id=100067323097831",
+      "hours": [
+        [
+          "Пн–Пт",
+          "8:00–18:00"
+        ],
+        [
+          "Сб",
+          "9:00–14:00"
+        ],
+        [
+          "Нд",
+          "вихідний"
+        ]
+      ],
+      "schedule": {
+        "1": [
+          480,
+          1080
+        ],
+        "2": [
+          480,
+          1080
+        ],
+        "3": [
+          480,
+          1080
+        ],
+        "4": [
+          480,
+          1080
+        ],
+        "5": [
+          480,
+          1080
+        ],
+        "6": [
+          540,
+          840
+        ]
+      },
+      "addresses": [
+        {
+          "street": "вул. Бачинського, 3",
+          "city": "м. Коломия, Івано-Франківська обл.",
+          "map": "https://maps.app.goo.gl/Min9khp4Xd9sEFMr9",
+          "embed": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d21138.821289464075!2d25.0587034!3d48.5264729!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4736cd0e34a6d607%3A0x642ea7e458d89f5!2z0JzQtdC00LvRjtC60YE!5e0!3m2!1suk!2sua!4v1730281490620!5m2!1suk!2sua"
+        },
+        {
+          "street": "вул. Шевченка, 35",
+          "city": "м. Коломия, Івано-Франківська обл.",
+          "map": "https://maps.app.goo.gl/5Bn7EJPHtAQpjCnZ8",
+          "embed": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d660.5588631987479!2d25.0352064!3d48.5287193!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4736d34abb52d517%3A0x38aaea7eb8892248!2z0JzQtdC00LjRh9C90LAg0L_RgNCw0LrRgtC40LrQsCDQnNC10LTQu9GO0LrRgQ!5e0!3m2!1suk!2sua!4v1743489389895!5m2!1suk!2sua"
+        }
+      ],
+      "oferta": "/oferta_medpractice/",
+      "hero_video": "video/hero_bg_medpractice",
+      "tagline": "Сучасна діагностика та ефективне лікування для всієї родини у м. Коломия"
+    },
+    "dentistry": {
+      "name": "Стоматологія",
+      "short": "Стоматологія",
+      "full": "Стоматологія «Медлюкс»",
+      "abbr": "стоматологія «Медлюкс»",
+      "phone": "0 800 330 310",
+      "phone_href": "tel:+380800330310",
+      "viber": "viber://chat?number=%2B380980686006",
+      "instagram": "https://www.instagram.com/medluks.stomatologia/",
+      "facebook": "https://www.facebook.com/medluks.stomatologia/",
+      "hours": [
+        [
+          "Пн–Пт",
+          "8:30–19:00"
+        ],
+        [
+          "Сб",
+          "8:30–16:00"
+        ],
+        [
+          "Нд",
+          "вихідний"
+        ]
+      ],
+      "schedule": {
+        "1": [
+          510,
+          1140
+        ],
+        "2": [
+          510,
+          1140
+        ],
+        "3": [
+          510,
+          1140
+        ],
+        "4": [
+          510,
+          1140
+        ],
+        "5": [
+          510,
+          1140
+        ],
+        "6": [
+          510,
+          960
+        ]
+      },
+      "addresses": [
+        {
+          "street": "вул. Шевченка, 35",
+          "city": "м. Коломия, Івано-Франківська обл.",
+          "map": "https://maps.app.goo.gl/43tdpywRLYDhVoC68",
+          "embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d42275.77884888403!2d24.99500026953125!3d48.52870539999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4736d28f0603896d%3A0x90a481dc9ffece0b!2z0JzQldCU0JvQrtCa0KEg0YHRgtC-0LzQsNGC0L7Qu9C-0LPRltGP!5e0!3m2!1suk!2sua!4v1740406680934!5m2!1suk!2sua"
+        }
+      ],
+      "oferta": "/oferta_dentistry/",
+      "hero_video": "video/hero_bg_dentistry",
+      "tagline": "Сучасна діагностика та лікування зубів для всієї родини у м. Коломия"
+    }
+  },
+  "frankivsk": {
+    "name": "Медична практика та стоматологія «Медлюкс»",
+    "street": "вул. Січових Стрільців, 70",
+    "city": "м. Івано-Франківськ",
+    "map": "https://maps.app.goo.gl/17DJ9gnivN6eFc5k7",
+    "phone": "0 800 331 393",
+    "phone_href": "tel:+380800331393",
+    "website": "https://www.medluks.clinic",
+    "instagram": "https://www.instagram.com/medluks/",
+    "facebook": "https://www.facebook.com/medlux.ua/",
+    "hours": [
+      [
+        "Пн–Пт",
+        "9:00–19:00"
+      ],
+      [
+        "Сб",
+        "9:00–14:00"
+      ]
+    ]
+  },
+  "service_doctors": {
+    "medpractice/gynecology": [
+      "Орест Кучерин",
+      "Олександра Мацюк",
+      "Валентина Нижник",
+      "Мар'яна Шовкова"
+    ],
+    "medpractice/dermatology": [
+      "Антоніна Павличко",
+      "Віталія Ямборак"
+    ],
+    "medpractice/cosmetology": [
+      "Віталія Ямборак"
+    ],
+    "medpractice/endoscopy": [
+      "Василь Осколіп",
+      "Віталій Якуб'як",
+      "Іванна Липко",
+      "Андріана Гончар",
+      "Михайло Малкович"
+    ],
+    "medpractice/ultrasound_diagnostics": [
+      "Андрій Баранецький",
+      "Уляна Лазарович",
+      "Ігор Довганюк",
+      "Юрій Петрицький",
+      "Мар'яна Шовкова"
+    ],
+    "medpractice/podology": [
+      "Світлана Вечорек",
+      "Марія Волянська"
+    ],
+    "dentistry/therapy": [
+      "Іван Геник",
+      "Роман Хвалибога",
+      "Ярослав Грабовецький",
+      "Роман Кифяк",
+      "Василь Геник",
+      "Ярослав Романюк",
+      "Христина Пруняк",
+      "Василь Романюк"
+    ],
+    "dentistry/kids_dentistry": [
+      "Марія Голіней",
+      "Діана Герелюк"
+    ],
+    "dentistry/orthodontic": [
+      "Віталій Вальта",
+      "Орест Дришко"
+    ],
+    "dentistry/surgery": [
+      "Микола Струк",
+      "Богдан Павлінець",
+      "Олесь Луговий",
+      "Олег Никорак"
+    ],
+    "dentistry/prosthodontic": [
+      "Роман Ільків",
+      "Юрій Ліскевич",
+      "Олесь Луговий"
+    ],
+    "dentistry/sedation_narcosis": [
+      "Михайло Малкович",
+      "Віталій Якуб'як",
+      "Іванна Липко",
+      "Андріана Гончар"
+    ]
+  },
+  "home_prices": [
+    [
+      "medpractice",
+      "gastroenterology",
+      "Первинна консультація лікаря",
+      "Консультація гастроентеролога"
+    ],
+    [
+      "medpractice",
+      "gynecology",
+      "Гінекологічний прийом первинний",
+      "Прийом гінеколога"
+    ],
+    [
+      "medpractice",
+      "ultrasound_diagnostics",
+      "УЗД органів черевної порожнини",
+      "УЗД органів черевної порожнини"
+    ],
+    [
+      "medpractice",
+      "cardiology",
+      "ЕКГ",
+      "ЕКГ"
+    ],
+    [
+      "medpractice",
+      "endoscopy",
+      "Фіброгастроскопія під седацією",
+      "Гастроскопія уві сні"
+    ],
+    [
+      "medpractice",
+      "endoscopy",
+      "Колоноскопія під седацією",
+      "Колоноскопія уві сні"
+    ],
+    [
+      "dentistry",
+      "therapy",
+      "Консультація",
+      "Консультація стоматолога"
+    ],
+    [
+      "dentistry",
+      "therapy",
+      "Професійна гігієна",
+      "Професійна гігієна"
+    ],
+    [
+      "dentistry",
+      "kids_dentistry",
+      "Лікування карієсу молочного зуба",
+      "Лікування карієсу молочного зуба"
+    ],
+    [
+      "dentistry",
+      "surgery",
+      "Встановлення імплантату Osstem",
+      "Імплантат Osstem"
+    ]
+  ]
+}

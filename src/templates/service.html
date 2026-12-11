@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, book_btn, svc_card, doc_card, cta_block, blocks, price_table, breadcrumbs with context %}
+{% block head %}
+<link rel="preload" as="image" href="{{ imgsrc(sv.image, 960) }}" fetchpriority="high">
+{% endblock %}
+{% block main %}
+{% set B = BR[branch] %}
+{% set st = sv.structure %}
+{% set first_row = sv.rows[0] if sv.rows else None %}
+<section class="phero">
+  <div class="container">
+    <div class="phero__grid">
+      <div class="phero__copy">
+        {{ breadcrumbs([(B.name, '/' + branch + '/about/'), ('Послуги', '/' + branch + '/treatments/'), (sv.name, None)]) }}
+        <h1 class="phero__title">{{ sv.h1[0] }}{% if sv.h1|length > 1 %} <span>{{ sv.h1[1:]|join(' ') }}</span>{% endif %}</h1>
+        {% if sv.lead %}<p class="phero__lead">{{ sv.lead|fix }}</p>{% endif %}
+        <div class="phero__meta">
+          {% if first_row %}<span class="chip chip--price">{{ ico('tag') }} {{ first_row[0] }} — {{ first_row[1] }}</span>{% endif %}
+          <span class="chip"><span class="status" data-schedule='{{ B.schedule|tojson_ }}'>{{ B.hours[0][0] }} {{ B.hours[0][1] }}</span></span>
+        </div>
+        <div class="phero__actions">
+          {{ book_btn('Записатися на прийом', branch=branch, service=sv.name, cls='btn--lg') }}
+          <a class="btn btn--outline btn--lg" href="{{ B.phone_href }}">{{ ico('phone') }} {{ B.phone }}</a>
+        </div>
+      </div>
+      <div class="phero__media">{{ img(sv.image, sv.image_alt or sv.name, sizes='(max-width: 960px) 100vw, 48vw', loading=None, fetchpriority='high') }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="article-layout">
+      <article class="prose">
+        {% set rest_intro = st.intro[1:] if sv.lead else st.intro %}
+        {% if rest_intro %}{{ blocks(rest_intro) }}{% endif %}
+        {% for sec in st.sections %}
+          {% if sec.figure %}
+            <section class="content-figure reveal">
+              <div class="content-figure__text">
+                {% if sec.title %}<h2>{{ sec.title }}</h2>{% endif %}
+                {{ blocks(sec.blocks, grid=False) }}
+              </div>
+              <div>{% for im in sec.figure %}{{ img(im.src, im.alt, sizes='(max-width: 720px) 320px, 260px') }}{% endfor %}</div>
+            </section>
+          {% else %}
+            {% if sec.title %}<h2>{{ sec.title }}</h2>{% endif %}
+            {{ blocks(sec.blocks) }}
+          {% endif %}
+          {% if loop.index == 1 and st.sections|length > 2 %}
+          <div class="callout">
+            {{ ico('calendar') }}
+            <p><b>Потрібна консультація?</b> Запишіться онлайн — адміністратор зателефонує та підбере зручний час.</p>
+            <span style="margin-left:auto">{{ book_btn('Записатися', branch=branch, service=sv.name, cls='btn--green btn--sm') }}</span>
+          </div>
+          {% endif %}
+        {% endfor %}
+        {% if sv.rows %}
+        <div class="price-box" id="price">
+          <div class="price-box__head">
+            <h2>{{ (st.table.title if st.table and st.table.title else 'Ціни') }}</h2>
+            <a class="link-arrow" href="{{ url('/' + branch + '/prices/') }}">Повний прайс {{ ico('arrow-right') }}</a>
+          </div>
+          {{ price_table(sv.rows) }}
+        </div>
+        {% endif %}
+      </article>
+      <aside class="article-aside">
+        <div class="book-card">
+          <img class="book-card__tree" src="{{ url('/assets/img/tree.svg') }}" alt="" aria-hidden="true" loading="lazy" width="224" height="224">
+          <h3>Запис на прийом</h3>
+          <p style="margin-top:-8px">{{ sv.name }} · {{ B.full }}</p>
+          {% if first_row %}<div class="book-card__price"><small>{{ first_row[0] }}</small><strong>{{ first_row[1] }}</strong></div>{% endif %}
+          <p>Залиште заявку — адміністратор зв’яжеться з вами та підбере зручний час.</p>
+          {{ book_btn('Записатися', branch=branch, service=sv.name, cls='btn--block btn--lg') }}
+          <a class="book-card__phone" href="{{ B.phone_href }}">{{ ico('phone') }} {{ B.phone }}</a>
+        </div>
+        <div class="aside-card">
+          <h4>{{ B.full }}</h4>
+          <dl>{% for h in B.hours %}<dt>{{ h[0] }}</dt><dd>{{ h[1] }}</dd>{% endfor %}</dl>
+          {% for ad in B.addresses %}<a href="{{ ad.map }}" target="_blank" rel="noopener">{{ ad.street }}, м. Коломия</a>{% endfor %}
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% if sv.doctors %}
+<section class="section section--bg">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div><span class="eyebrow">Спеціалісти</span><h2 class="h2">До кого можна записатися</h2></div>
+      <a class="link-arrow" href="{{ url('/' + branch + '/doctors/') }}">Уся команда {{ ico('arrow-right') }}</a>
+    </div>
+    <div class="team-grid">{% for m in sv.doctors %}{{ doc_card(m) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div><span class="eyebrow">Інші напрями</span><h2 class="h2">{{ 'Також у медпрактиці' if branch == 'medpractice' else 'Також у стоматології' }}</h2></div>
+      <a class="link-arrow" href="{{ url('/' + branch + '/treatments/') }}">Усі послуги {{ ico('arrow-right') }}</a>
+    </div>
+    <div class="svc-list">
+      {% for o in others %}<a class="svc-row" href="{{ url(o.url) }}">{{ img(o.small or o.image, '', sizes='64px') }}<span>{{ o.name }}</span>{% if o.min_price %}<small>від {{ fmt_uah(o.min_price) }} грн</small>{% endif %}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% set closing = st.closing|selectattr('t', 'equalto', 'p')|map(attribute='html')|join(' ') %}
+{{ cta_block(branch, 'Запис на прийом: ' + sv.name, closing or None, service=sv.name) }}
+{% endblock %}

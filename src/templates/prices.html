@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, book_btn, cta_block, price_table, breadcrumbs with context %}
+{% block main %}
+{% set B = BR[branch] %}
+<section class="phero phero--simple">
+  <div class="container">
+    <div class="phero__copy">
+      {{ breadcrumbs([(B.name, '/' + branch + '/about/'), ('Ціни', None)]) }}
+      <h1 class="phero__title">Ціни на лікування <span>{{ 'в МП «Медлюкс»' if branch == 'medpractice' else 'в стоматології «Медлюкс»' }}</span></h1>
+      <p class="phero__lead">{{ cats|map(attribute='rows')|map('length')|sum }} позицій у {{ cats|length }} {{ plural(cats|length, 'розділі', 'розділах', 'розділах') }}. Знайдіть послугу через пошук або оберіть напрям.</p>
+      <nav class="switcher" aria-label="Прайс">
+        <a href="{{ url('/medpractice/prices/') }}"{% if branch == 'medpractice' %} aria-current="page"{% endif %}>Медична практика</a>
+        <a href="{{ url('/dentistry/prices/') }}"{% if branch == 'dentistry' %} aria-current="page"{% endif %}>Стоматологія</a>
+      </nav>
+    </div>
+  </div>
+</section>
+<section class="section section--flush">
+  <div class="container">
+    <div class="price-layout">
+      <nav class="price-nav" aria-label="Розділи прайсу">
+        {% for c in cats %}<a href="#{{ c.id }}">{{ c.title }} <small>{{ c.rows|length }}</small></a>{% endfor %}
+      </nav>
+      <div>
+        <div class="price-search">
+          {{ ico('search') }}
+          <label class="visually-hidden" for="price-search">Пошук послуги</label>
+          <input class="input" id="price-search" type="search" placeholder="Пошук послуги, напр. «{{ 'УЗД' if branch == 'medpractice' else 'імплант' }}»" autocomplete="off">
+        </div>
+        <div class="price-cats">
+          {% for c in cats %}
+          <section class="price-cat" id="{{ c.id }}">
+            <div class="price-cat__head">
+              <h2>{{ c.title }}</h2>
+              <div class="chip-row">
+                {% if c.url %}<a class="chip" href="{{ url(c.url) }}">Про напрям</a>{% endif %}
+                {{ book_btn('Записатися', branch=branch, service=c.title, cls='btn--sm', arrow=False) }}
+              </div>
+            </div>
+            {{ price_table(c.rows) }}
+          </section>
+          {% endfor %}
+          <div class="price-empty"><p><b>Нічого не знайдено.</b> Спробуйте інший запит або зателефонуйте: <a href="{{ B.phone_href }}">{{ B.phone }}</a>.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{ cta_block(branch, 'Маєте питання щодо вартості?', 'Залиште заявку — адміністратор проконсультує щодо послуг та запише на зручний час.') }}
+{% endblock %}

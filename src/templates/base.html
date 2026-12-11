@@ -1,0 +1,264 @@
+{% from '_macros.html' import ico, book_btn with context %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  {% if not PROD or noindex_page %}<meta name="robots" content="noindex, follow">{% endif %}
+  <link rel="canonical" href="{{ canonical }}">
+  <meta name="theme-color" content="#1c4d34">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="Медлюкс">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ page_url(og_image or '/assets/img/medpractice/about/about_small.webp') }}">
+  <link rel="icon" href="{{ url('/assets/img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="icon" href="{{ url('/assets/img/favicon.webp') }}" type="image/webp" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ url('/assets/img/apple-touch-icon.webp') }}">
+  <link rel="preload" href="{{ url('/assets/fonts/manrope-cyrillic-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url('/assets/css/main.css') }}">
+  {% block head %}{% endblock %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"MedicalClinic","@id":"{{ S.site_url }}/#medpractice","name":"Медична практика «Медлюкс»","url":"{{ page_url('/medpractice/about/') }}","telephone":"+380800330900","email":"{{ S.email }}","image":"{{ page_url('/assets/img/medpractice/about/about_small.webp') }}","logo":"{{ page_url('/assets/img/logo.svg') }}",
+     "address":[{"@type":"PostalAddress","streetAddress":"вул. Бачинського, 3","addressLocality":"Коломия","addressRegion":"Івано-Франківська обл.","addressCountry":"UA"},{"@type":"PostalAddress","streetAddress":"вул. Шевченка, 35","addressLocality":"Коломия","addressRegion":"Івано-Франківська обл.","addressCountry":"UA"}],
+     "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"14:00"}],
+     "sameAs":["{{ BR.medpractice.instagram }}","{{ BR.medpractice.facebook }}"]},
+    {"@type":"Dentist","@id":"{{ S.site_url }}/#dentistry","name":"Стоматологія «Медлюкс»","url":"{{ page_url('/dentistry/about/') }}","telephone":"+380800330310","image":"{{ page_url('/assets/img/dentistry/about/about_small.webp') }}","logo":"{{ page_url('/assets/img/logo.svg') }}",
+     "address":{"@type":"PostalAddress","streetAddress":"вул. Шевченка, 35","addressLocality":"Коломия","addressRegion":"Івано-Франківська обл.","addressCountry":"UA"},
+     "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:30","closes":"16:00"}],
+     "sameAs":["{{ BR.dentistry.instagram }}","{{ BR.dentistry.facebook }}"]}
+  ]}
+  </script>
+</head>
+<body{% if branch %} data-branch="{{ branch }}"{% endif %}>
+{% include '_sprite.html' %}
+<a class="skip-link" href="#main">Перейти до змісту</a>
+
+<div class="topbar">
+  <div class="container">
+    <div class="topbar__group">
+      <span class="topbar__item topbar__addr">{{ ico('pin') }} м. Коломия, вул. Шевченка, 35 · вул. Бачинського, 3</span>
+      <span class="status" data-schedule='{{ BR.medpractice.schedule|tojson_ }}' data-label="Медпрактика" data-compact>Медпрактика: Пн–Пт 8:00–18:00</span>
+      <span class="status" data-schedule='{{ BR.dentistry.schedule|tojson_ }}' data-label="Стоматологія" data-compact>Стоматологія: Пн–Пт 8:30–19:00</span>
+    </div>
+    <div class="topbar__group">
+      <a class="topbar__item" href="{{ S.lab_url }}" target="_blank" rel="noopener">{{ ico('flask') }} Аналізи — лабораторія «Медлюкс»</a>
+      <a class="topbar__item" href="{{ url('/contacts/') }}#frankivsk">Філія в Івано-Франківську</a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="{{ url('/') }}" aria-label="Медлюкс — на головну"><img src="{{ url('/assets/img/logo.svg') }}" alt="Медлюкс" width="779" height="224"></a>
+    <nav class="nav" aria-label="Головне меню">
+      {% for b in ['medpractice', 'dentistry'] %}
+      <div class="nav__item" data-menu>
+        <button class="nav__link{% if branch == b %} is-active{% endif %}" type="button" aria-expanded="false" aria-controls="mega-{{ b }}">{{ BR[b].name }} {{ ico('chevron-down') }}</button>
+        <div class="mega" id="mega-{{ b }}">
+          <div>
+            <p class="mega__title">Послуги</p>
+            <ul class="mega__list">
+              {% for sv in svc_list(b) %}<li><a href="{{ url(sv.url) }}">{{ sv.name }}{% if sv.min_price %}<small>від {{ fmt_uah(sv.min_price) }} ₴</small>{% endif %}</a></li>{% endfor %}
+              {% if b == 'medpractice' %}<li><a href="{{ S.lab_url }}" target="_blank" rel="noopener">Аналізи <small>↗</small></a></li>{% endif %}
+            </ul>
+          </div>
+          <div class="mega__aside">
+            <a class="mega__alink" href="{{ url('/' + b + '/about/') }}">{{ ico('heart') }} Про {{ 'медпрактику' if b == 'medpractice' else 'стоматологію' }}</a>
+            <a class="mega__alink" href="{{ url('/' + b + '/treatments/') }}">{{ ico('stethoscope' if b == 'medpractice' else 'tooth') }} Усі послуги</a>
+            <a class="mega__alink" href="{{ url('/' + b + '/doctors/') }}">{{ ico('users') }} Команда</a>
+            <a class="mega__alink" href="{{ url('/' + b + '/prices/') }}">{{ ico('tag') }} Ціни</a>
+            <a class="mega__alink" href="{{ url('/' + b + '/education/') }}">{{ ico('grad') }} Навчання</a>
+            <div class="mega__cta">
+              <a class="header-phone" href="{{ BR[b].phone_href }}"><small>{{ BR[b].name }}</small>{{ BR[b].phone }}</a>
+              {{ book_btn('Записатися', branch=b, cls='btn--sm') }}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      <div class="nav__item" data-menu>
+        <button class="nav__link" type="button" aria-expanded="false" aria-controls="mega-prices">Ціни {{ ico('chevron-down') }}</button>
+        <div class="mega mega--small" id="mega-prices">
+          <ul class="mega__list mega__list--one">
+            <li><a href="{{ url('/medpractice/prices/') }}">Ціни медичної практики</a></li>
+            <li><a href="{{ url('/dentistry/prices/') }}">Ціни стоматології</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav__item" data-menu>
+        <button class="nav__link" type="button" aria-expanded="false" aria-controls="mega-team">Лікарі {{ ico('chevron-down') }}</button>
+        <div class="mega mega--small" id="mega-team">
+          <ul class="mega__list mega__list--one">
+            <li><a href="{{ url('/medpractice/doctors/') }}">Лікарі медичної практики</a></li>
+            <li><a href="{{ url('/dentistry/doctors/') }}">Стоматологи</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="{{ url('/contacts/') }}"{% if page_path == '/contacts/' %} aria-current="page"{% endif %}>Контакти</a></div>
+    </nav>
+    <div class="header-actions">
+      {% set hb = branch or 'medpractice' %}
+      <a class="header-phone" href="{{ BR[hb].phone_href }}"><small>{{ BR[hb].name }}</small>{{ BR[hb].phone }}</a>
+      {{ book_btn('Записатися', branch=branch, cls='btn--sm', arrow=False) }}
+      <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="drawer"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__backdrop" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Меню">
+    <div class="drawer__head">
+      <a class="logo" href="{{ url('/') }}"><img src="{{ url('/assets/img/logo.svg') }}" alt="Медлюкс" width="140" height="40" style="width:140px"></a>
+      <button class="close-btn" type="button" data-drawer-close aria-label="Закрити меню">{{ ico('close') }}</button>
+    </div>
+    <div class="drawer__body">
+      {% for b in ['medpractice', 'dentistry'] %}
+      <details class="m-acc"{% if branch == b %} open{% endif %}>
+        <summary>{{ BR[b].name }} {{ ico('chevron-down') }}</summary>
+        <div class="m-acc__body">
+          <ul class="m-links m-links--main">
+            <li><a href="{{ url('/' + b + '/about/') }}">Про {{ 'медпрактику' if b == 'medpractice' else 'стоматологію' }}</a></li>
+            <li><a href="{{ url('/' + b + '/doctors/') }}">Команда</a></li>
+            <li><a href="{{ url('/' + b + '/prices/') }}">Ціни</a></li>
+            <li><a href="{{ url('/' + b + '/education/') }}">Навчання</a></li>
+          </ul>
+          <ul class="m-links">
+            {% for sv in svc_list(b) %}<li><a href="{{ url(sv.url) }}">{{ sv.name }}</a></li>{% endfor %}
+            {% if b == 'medpractice' %}<li><a href="{{ S.lab_url }}" target="_blank" rel="noopener">Аналізи ↗</a></li>{% endif %}
+          </ul>
+        </div>
+      </details>
+      {% endfor %}
+      <a class="m-link" href="{{ url('/contacts/') }}">Контакти {{ ico('arrow-right') }}</a>
+      <div class="m-phones mt-m">
+        {% for b in ['medpractice', 'dentistry'] %}
+        <a class="m-phone" href="{{ BR[b].phone_href }}"><span><small>{{ BR[b].name }}</small>{{ BR[b].phone }}</span>{{ ico('phone') }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="drawer__foot">
+      {{ book_btn('Записатися на прийом', branch=branch, cls='btn--lg btn--block') }}
+    </div>
+  </div>
+</div>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <img class="footer__tree" src="{{ url('/assets/img/tree.svg') }}" alt="" aria-hidden="true" loading="lazy" width="224" height="224">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="logo-wrap" href="{{ url('/') }}"><img src="{{ url('/assets/img/logo.svg') }}" alt="Медлюкс" width="150" height="43" loading="lazy"></a>
+        <p>Медична практика та стоматологія «Медлюкс» — багатопрофільний медичний центр у м. Коломия.</p>
+        {{ book_btn('Записатися на прийом', cls='btn--light', arrow=True) }}
+      </div>
+      {% for b in ['medpractice', 'dentistry'] %}
+      <div class="footer__col">
+        <h3>{{ BR[b].full }}</h3>
+        <ul>
+          <li><a class="footer__phone" href="{{ BR[b].phone_href }}">{{ BR[b].phone }}</a></li>
+          {% for a in BR[b].addresses %}<li><a href="{{ a.map }}" target="_blank" rel="noopener">{{ a.street }}</a>, м. Коломия</li>{% endfor %}
+          <li>{% for h in BR[b].hours[:2] %}{{ h[0] }}: {{ h[1] }}{% if not loop.last %} · {% endif %}{% endfor %}</li>
+          <li><a href="{{ url('/' + b + '/about/') }}">Про нас</a> · <a href="{{ url('/' + b + '/treatments/') }}">Послуги</a> · <a href="{{ url('/' + b + '/doctors/') }}">Команда</a></li>
+          <li><a href="{{ url('/' + b + '/prices/') }}">Ціни</a> · <a href="{{ url('/' + b + '/education/') }}">Навчання</a></li>
+          <li><a href="{{ url(BR[b].oferta) }}">Публічний договір</a></li>
+        </ul>
+        <div class="footer__social">
+          <a href="{{ BR[b].instagram }}" target="_blank" rel="noopener" aria-label="Instagram: {{ BR[b].full }}">{{ ico('instagram') }}</a>
+          <a href="{{ BR[b].facebook }}" target="_blank" rel="noopener" aria-label="Facebook: {{ BR[b].full }}">{{ ico('facebook') }}</a>
+          <a href="{{ BR[b].viber }}" aria-label="Viber: {{ BR[b].full }}">{{ ico('viber') }}</a>
+        </div>
+      </div>
+      {% endfor %}
+      <div class="footer__col">
+        <h3>Також</h3>
+        <ul>
+          <li><a href="{{ S.lab_url }}" target="_blank" rel="noopener">Аналізи — лабораторія «Медлюкс» ↗</a></li>
+          <li><a href="{{ url('/contacts/') }}">Усі контакти та мапа</a></li>
+          <li><a href="{{ url('/contacts/') }}#frankivsk">Філія в Івано-Франківську</a><br>{{ S.frankivsk.street }}<br><a href="{{ S.frankivsk.phone_href }}">{{ S.frankivsk.phone }}</a></li>
+          <li><a href="mailto:{{ S.email }}">{{ S.email }}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© {{ year }} Медична практика та стоматологія «Медлюкс»</span>
+      <nav aria-label="Юридична інформація">
+        <a href="{{ url('/privacy_policy/') }}">Політика конфіденційності</a>
+        <a href="{{ url('/oferta_medpractice/') }}">Договір медпрактики</a>
+        <a href="{{ url('/oferta_dentistry/') }}">Договір стоматології</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar" aria-label="Швидкі дії">
+  <button class="btn btn--outline" type="button" data-call>{{ ico('phone') }} Подзвонити</button>
+  {{ book_btn('Записатися', branch=branch, arrow=False) }}
+</div>
+
+<dialog class="modal" id="booking" aria-labelledby="booking-title">
+  <div class="modal__head">
+    <h2 id="booking-title">Запис на прийом</h2>
+    <p id="booking-sub">Залиште номер — адміністратор зателефонує, підбере зручний час і лікаря.</p>
+    <button class="close-btn modal__close" type="button" data-modal-close aria-label="Закрити">{{ ico('close') }}</button>
+  </div>
+  <div class="modal__body">
+    {% from '_macros.html' import lead_form with context %}
+    {{ lead_form('modal-form', branch=branch or 'medpractice') }}
+  </div>
+  <div class="modal__success" role="status" aria-live="polite">
+    <div class="success-icon">{{ ico('check') }}</div>
+    <div data-success="ok">
+      <h2>Дякуємо! Заявку отримано</h2>
+      <p>Найближчим часом наш адміністратор зв’яжеться з вами, щоб підтвердити запис.</p>
+    </div>
+    <div data-success="fallback" hidden>
+      <h2>Майже готово</h2>
+      <p>Щоб адміністратор точно отримав заявку, надішліть її у Viber одним натиском або зателефонуйте нам.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="#" data-success-viber>{{ ico('viber') }} Надіслати у Viber</a>
+      <a class="btn btn--outline" href="{{ BR.medpractice.phone_href }}" data-success-phone>{{ ico('phone') }} <span>{{ BR.medpractice.phone }}</span></a>
+    </div>
+    <button class="btn btn--outline btn--sm" type="button" data-modal-close style="margin-top:6px">Закрити</button>
+  </div>
+</dialog>
+
+<dialog class="modal call-sheet" id="call-sheet" aria-labelledby="call-title">
+  <div class="modal__head">
+    <h2 id="call-title">Куди телефонуємо?</h2>
+    <button class="close-btn modal__close" type="button" data-modal-close aria-label="Закрити">{{ ico('close') }}</button>
+  </div>
+  <div class="modal__body">
+    {% for b in (['dentistry', 'medpractice'] if branch == 'dentistry' else ['medpractice', 'dentistry']) %}
+    <a class="m-phone" href="{{ BR[b].phone_href }}"><span><small>{{ BR[b].name }} · {{ BR[b].hours[0][0] }} {{ BR[b].hours[0][1] }}</small>{{ BR[b].phone }}</span>{{ ico('phone') }}</a>
+    {% endfor %}
+    <a class="m-phone" href="{{ S.frankivsk.phone_href }}"><span><small>Філія в Івано-Франківську</small>{{ S.frankivsk.phone }}</span>{{ ico('phone') }}</a>
+  </div>
+</dialog>
+
+<dialog class="lightbox" id="lightbox" aria-label="Перегляд фото">
+  <div class="lightbox__inner">
+    <img src="data:," alt="">
+    <button class="lightbox__btn lightbox__close" type="button" aria-label="Закрити">{{ ico('close') }}</button>
+    <button class="lightbox__btn lightbox__prev" type="button" aria-label="Попереднє фото">{{ ico('arrow-left') }}</button>
+    <button class="lightbox__btn lightbox__next" type="button" aria-label="Наступне фото">{{ ico('arrow-right') }}</button>
+    <span class="lightbox__count"></span>
+  </div>
+</dialog>
+
+<script src="{{ url('/assets/js/config.js') }}"></script>
+<script src="{{ url('/assets/js/data.js') }}"></script>
+<script src="{{ url('/assets/js/main.js') }}" defer></script>
+</body>
+</html>

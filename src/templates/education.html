@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, book_btn, cta_block, blocks, breadcrumbs with context %}
+{% block main %}
+{% set B = BR[branch] %}
+<section class="phero">
+  <div class="container">
+    <div class="phero__grid">
+      <div class="phero__copy">
+        {{ breadcrumbs([(B.name, '/' + branch + '/about/'), ('Навчання', None)]) }}
+        <h1 class="phero__title">{{ e.h1[0] }} <span>{{ e.h1[1:]|join(' ') }}</span></h1>
+        {% if st.intro and st.intro[0].t == 'p' %}<p class="phero__lead">{{ st.intro[0].html|fix }}</p>{% endif %}
+        <div class="phero__actions">
+          <a class="btn btn--lg" href="{{ B.phone_href }}">{{ ico('phone') }} Дізнатися про навчання</a>
+        </div>
+      </div>
+      <div class="phero__media">{{ img(e.image, e.h1|join(' '), sizes='(max-width: 960px) 100vw, 48vw', loading=None, fetchpriority='high') }}</div>
+    </div>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="container container--narrow">
+    <div class="prose">
+      {{ blocks(st.intro[1:]) }}
+      {% for sec in st.sections %}
+        {% if sec.title %}<h2>{{ sec.title }}</h2>{% endif %}
+        {{ blocks(sec.blocks) }}
+      {% endfor %}
+      {% for bl in st.closing %}{% if bl.t == 'p' %}<p>{{ bl.html|fix }}</p>{% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% if e.photos %}
+<section class="section section--flush">
+  <div class="container">
+    <div class="mosaic">
+      {% for ph in e.photos %}<a href="{{ imgsrc(ph) }}" data-lightbox="edu">{{ img(ph, 'Навчання в «Медлюкс» — фото ' ~ loop.index, sizes='(max-width: 860px) 50vw, 25vw') }}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+<section class="section">
+  <div class="container">
+    <div class="callout">
+      {{ ico('grad') }}
+      <p>Ви завжди можете дізнатися про освітні події {{ B.abbr }} в Коломиї, зателефонувавши за номером <a href="{{ B.phone_href }}"><b>{{ B.phone }}</b></a> або на сторінці <a href="{{ url('/contacts/') }}"><b>Контакти</b></a>.</p>
+    </div>
+  </div>
+</section>
+{{ cta_block(branch) }}
+{% endblock %}

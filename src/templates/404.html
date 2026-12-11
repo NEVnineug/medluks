@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, book_btn with context %}
+{% block head %}<base href="{{ BASE }}">{% endblock %}
+{% block main %}
+<section class="section nf">
+  <div class="container">
+    <p class="nf__code" aria-hidden="true">404</p>
+    <h1 class="h1">Сторінку не знайдено</h1>
+    <p class="lead muted mt-s">Можливо, її перенесли. Оберіть потрібний розділ або запишіться на прийом.</p>
+    <div class="chip-row mt-m" style="justify-content:center">
+      <a class="btn btn--green" href="{{ url('/') }}">На головну</a>
+      <a class="btn btn--outline" href="{{ url('/medpractice/about/') }}">Медична практика</a>
+      <a class="btn btn--outline" href="{{ url('/dentistry/about/') }}">Стоматологія</a>
+      {{ book_btn('Записатися', arrow=False) }}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, book_btn, doc_card, cta_block, breadcrumbs with context %}
+{% block main %}
+{% set B = BR[branch] %}
+{% set is_doc = group in ('Лікарі', 'Стоматологи') %}
+<section class="section section--tight">
+  <div class="container">
+    {{ breadcrumbs([(B.name, '/' + branch + '/about/'), ('Команда', '/' + branch + '/doctors/'), (m.name, None)]) }}
+    <div class="profile">
+      <div class="profile__photo">{% if m.photo_info %}{{ img(m.photo_info, m.name, sizes='(max-width: 860px) 100vw, 440px', loading=None, fetchpriority='high') }}{% endif %}</div>
+      <div class="profile__info">
+        <span class="eyebrow">{{ 'Засновник' if group == 'Засновники' else group if group != 'Лікарі' else 'Лікар' }} · {{ B.full }}</span>
+        <h1 class="h1">{{ m.name }}</h1>
+        {% if m.role %}<p class="profile__role">{{ m.role }}</p>{% endif %}
+        <div class="profile__facts">
+          {% if m.experience %}<div class="fact"><small>Досвід</small><strong>{{ m.experience }}</strong></div>{% endif %}
+          <div class="fact"><small>Де приймає</small><strong>{{ B.addresses|map(attribute='street')|join(' · ') }}</strong></div>
+          <div class="fact"><small>Графік клініки</small><strong>{{ B.hours[0][0] }} {{ B.hours[0][1] }}</strong></div>
+        </div>
+        {% if is_doc %}
+        <p class="lead muted">Для запису на прийом залиште заявку — адміністратор зв’яжеться з вами та підбере зручний час. Або зателефонуйте за номером <a href="{{ B.phone_href }}">{{ B.phone }}</a>.</p>
+        <div class="phero__actions">
+          {{ book_btn('Записатися до лікаря', branch=branch, doctor=m.name, role=m.role, cls='btn--lg') }}
+          <a class="btn btn--outline btn--lg" href="{{ B.phone_href }}">{{ ico('phone') }} {{ B.phone }}</a>
+        </div>
+        {% else %}
+        <div class="phero__actions">
+          {{ book_btn('Записатися на прийом', branch=branch, cls='btn--lg') }}
+          <a class="btn btn--outline btn--lg" href="{{ url('/' + branch + '/doctors/') }}">Уся команда</a>
+        </div>
+        {% endif %}
+        {% if related %}
+        <div>
+          <p class="mega__title" style="margin-left:0">Напрями</p>
+          <div class="chip-row">{% for r in related %}<a class="chip" href="{{ url(r.url) }}">{{ r.name }}</a>{% endfor %}</div>
+        </div>
+        {% endif %}
+        <a class="link-arrow" href="{{ url('/' + branch + '/doctors/') }}">{{ ico('arrow-left') }} Назад до всіх лікарів</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% if peers %}
+<section class="section section--bg">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div><span class="eyebrow">Команда</span><h2 class="h2">Інші {{ 'лікарі' if branch == 'medpractice' else 'стоматологи' }} «Медлюкс»</h2></div>
+      <a class="link-arrow" href="{{ url('/' + branch + '/doctors/') }}">Уся команда {{ ico('arrow-right') }}</a>
+    </div>
+    <div class="team-grid">{% for p in peers %}{{ doc_card(p) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{{ cta_block(branch, 'Запис до лікаря: ' + m.name if is_doc else 'Запишіться на прийом', doctor=m.name if is_doc else '') }}
+{% endblock %}

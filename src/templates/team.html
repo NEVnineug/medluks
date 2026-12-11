@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, book_btn, doc_card, cta_block, breadcrumbs with context %}
+{% block main %}
+{% set B = BR[branch] %}
+{% set total = t.groups|map(attribute='members')|map('length')|sum %}
+<section class="phero">
+  <div class="container">
+    <div class="phero__grid">
+      <div class="phero__copy">
+        {{ breadcrumbs([(B.name, '/' + branch + '/about/'), ('Команда', None)]) }}
+        <h1 class="phero__title">Команда <span>{{ 'МП' if branch == 'medpractice' else 'стоматології' }} «Медлюкс»</span></h1>
+        <p class="phero__lead">{{ t.intro[0]|fix if t.intro else '' }}</p>
+        <div class="phero__actions">
+          {{ book_btn('Записатися до лікаря', branch=branch, cls='btn--lg') }}
+          <a class="btn btn--outline btn--lg" href="#team-top">Переглянути команду</a>
+        </div>
+      </div>
+      <div class="phero__media">{{ img(t.image, 'Команда ' + B.full, sizes='(max-width: 960px) 100vw, 48vw', loading=None, fetchpriority='high') }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="split split--top">
+      <div class="section-head" style="margin:0"><span class="eyebrow">Наші принципи</span><h2 class="h2">Основа успішного лікування — довіра між лікарем і пацієнтом</h2></div>
+      <div class="prose">{% for p in t.intro[1:] %}<p>{{ p|fix }}</p>{% endfor %}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--flush" id="team-top">
+  <div class="container">
+    <div class="filter-bar" data-team-filter role="group" aria-label="Фільтр команди">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">Усі · {{ total }}</button>
+      {% for g in t.groups %}<button class="chip" type="button" data-filter="g{{ loop.index }}" aria-pressed="false">{{ g.name }} · {{ g.members|length }}</button>{% endfor %}
+    </div>
+    {% for g in t.groups %}
+    {% set compact = g.name not in ('Лікарі', 'Стоматологи', 'Засновники', 'Адміністрація') %}
+    <div class="team-group" data-group="g{{ loop.index }}">
+      <h2 class="team-group__title">{{ g.name }} <small>{{ g.members|length }}</small></h2>
+      <div class="team-grid{% if compact %} team-grid--compact{% endif %}">
+        {% for m in g.members %}{{ doc_card(m, show_book=not compact or g.name == 'Гігієністи', compact=compact) }}{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{{ cta_block(branch, 'Запишіться до свого лікаря') }}
+{% endblock %}

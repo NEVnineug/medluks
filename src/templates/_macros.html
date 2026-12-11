@@ -1,0 +1,200 @@
+{# ---------- icons (symbols defined in _sprite.html) ---------- #}
+{% macro ico(name, cls='') -%}
+<svg class="ico{% if cls %} {{ cls }}{% endif %}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro book_btn(label='Записатися на прийом', branch=None, service=None, doctor=None, role=None, cls='', arrow=True) -%}
+<button type="button" class="btn {{ cls }}" data-book{% if branch %} data-branch="{{ branch }}"{% endif %}{% if service %} data-service="{{ service }}"{% endif %}{% if doctor %} data-doctor="{{ doctor }}"{% endif %}{% if role %} data-role="{{ role }}"{% endif %}>{{ label }}{% if arrow %} {{ ico('arrow-right', 'ico--arrow') }}{% endif %}</button>
+{%- endmacro %}
+
+{# ---------- service card ---------- #}
+{% macro svc_card(sv, sizes='(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw') -%}
+<a class="svc-card" href="{{ url(sv.url) }}">
+  <div class="svc-card__img">{{ img(sv.small or sv.image, sv.name, sizes=sizes) }}</div>
+  <div class="svc-card__body">
+    <div>
+      <span class="svc-card__name">{{ sv.name }}</span>
+      {% if sv.min_price %}<span class="svc-card__price">від <b>{{ fmt_uah(sv.min_price) }} грн</b></span>{% endif %}
+    </div>
+    <span class="svc-card__arrow">{{ ico('arrow-up-right') }}</span>
+  </div>
+</a>
+{%- endmacro %}
+
+{# ---------- doctor card ---------- #}
+{% macro doc_card(m, show_book=True, compact=False) -%}
+<article class="doc-card">
+  {% if m.url %}<a class="doc-card__photo" href="{{ url(m.url) }}" tabindex="-1" aria-hidden="true">{% else %}<div class="doc-card__photo">{% endif %}
+    {% if m.photo_info %}{{ img(m.photo_info, m.name + (', ' + m.role if m.role else ''), sizes='(max-width: 640px) 50vw, 280px') }}{% endif %}
+    {% if m.experience and not compact %}<span class="doc-card__exp">Досвід {{ m.experience }}</span>{% endif %}
+  {% if m.url %}</a>{% else %}</div>{% endif %}
+  <div class="doc-card__body">
+    {% if m.url %}<a class="doc-card__name" href="{{ url(m.url) }}">{{ m.name }}</a>{% else %}<span class="doc-card__name">{{ m.name }}</span>{% endif %}
+    {% if m.role %}<span class="doc-card__role">{{ m.role }}</span>{% endif %}
+  </div>
+  {% if show_book and m.group in ('Лікарі', 'Стоматологи', 'Гігієністи') %}
+  <div class="doc-card__actions">{{ book_btn('Записатися', branch=m.branch, doctor=m.name, role=m.role, cls='btn--outline btn--sm', arrow=False) }}</div>
+  {% endif %}
+</article>
+{%- endmacro %}
+
+{# ---------- review ---------- #}
+{% macro review(r, branch) -%}
+<figure class="review">
+  <div class="review__stars" aria-label="Відгук пацієнта">{% for i in range(5) %}{{ ico('star') }}{% endfor %}</div>
+  <blockquote>{% for p in r.text %}<p>{{ p }}</p>{% endfor %}</blockquote>
+  <figcaption><span class="avatar" aria-hidden="true">{{ initials(r.name) }}</span><span>{{ r.name }}<small>Пацієнт · {{ BR[branch].name }}</small></span></figcaption>
+</figure>
+{%- endmacro %}
+
+{# ---------- price table ---------- #}
+{% macro price_table(rows, caption=None) -%}
+<table class="ptable">
+  {% if caption %}<caption>{{ caption }}</caption>{% endif %}
+  <thead><tr><th scope="col">Послуга</th><th scope="col">Вартість</th></tr></thead>
+  <tbody>
+  {% for r in rows %}<tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{%- endmacro %}
+
+{# ---------- lead form ---------- #}
+{% macro lead_form(id, branch='medpractice', service='', doctor='', submit='Записатися', both=True, compact=False) -%}
+<form class="form" data-lead novalidate data-service="{{ service }}" data-doctor="{{ doctor }}" id="{{ id }}" action="#" method="post">
+  {% if both %}
+  <fieldset class="field" style="border:0;padding:0;margin:0">
+    <legend class="label" style="margin-bottom:7px">Куди записатися</legend>
+    <div class="seg">
+      <input type="radio" name="branch" value="medpractice" id="{{ id }}-b1"{% if branch != 'dentistry' %} checked{% endif %}><label for="{{ id }}-b1">Медична практика</label>
+      <input type="radio" name="branch" value="dentistry" id="{{ id }}-b2"{% if branch == 'dentistry' %} checked{% endif %}><label for="{{ id }}-b2">Стоматологія</label>
+    </div>
+  </fieldset>
+  {% else %}
+  <input type="hidden" name="branch" value="{{ branch }}" checked>
+  {% endif %}
+  <div class="form__row">
+    <div class="field">
+      <label for="{{ id }}-name">Ваше ім’я</label>
+      <input class="input" id="{{ id }}-name" name="name" type="text" autocomplete="name" maxlength="40" placeholder="Як до вас звертатися" required>
+      <span class="field__error">Вкажіть, будь ласка, ім’я</span>
+    </div>
+    <div class="field">
+      <label for="{{ id }}-phone">Телефон</label>
+      <input class="input" id="{{ id }}-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+380 __ ___ __ __" required>
+      <span class="field__error">Перевірте номер телефону</span>
+    </div>
+  </div>
+  <details class="form__more"{% if service or doctor %} open{% endif %}>
+    <summary>{{ ico('plus') }} Обрати напрям, лікаря або додати коментар</summary>
+    <div class="form__more-body">
+      <div class="form__row">
+        <div class="field"><label for="{{ id }}-svc">Напрям <span class="opt">(необов’язково)</span></label><select class="select" id="{{ id }}-svc" name="service"></select></div>
+        <div class="field"><label for="{{ id }}-doc">Лікар <span class="opt">(необов’язково)</span></label><select class="select" id="{{ id }}-doc" name="doctor"></select></div>
+      </div>
+      <div class="field"><label for="{{ id }}-msg">Коментар <span class="opt">(необов’язково)</span></label><textarea class="textarea" id="{{ id }}-msg" name="comment" maxlength="500" rows="3" placeholder="Що турбує, зручний час для дзвінка"></textarea></div>
+    </div>
+  </details>
+  <div class="hp" aria-hidden="true"><label>Не заповнюйте <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <button class="btn btn--lg btn--block" type="submit">{{ submit }} {{ ico('arrow-right', 'ico--arrow') }}</button>
+  <p class="form__consent">Натискаючи кнопку, ви погоджуєтесь з <a href="{{ url('/privacy_policy/') }}">політикою конфіденційності</a>. Адміністратор зв’яжеться з вами найближчим часом.</p>
+</form>
+{%- endmacro %}
+
+{# ---------- CTA block with form ---------- #}
+{% macro cta_block(branch=None, title='Запишіться на прийом', text=None, service='', doctor='') -%}
+{% set b = branch or 'medpractice' %}
+<section class="section" id="book">
+  <div class="container">
+    <div class="cta-block reveal">
+      <div class="cta-block__copy">
+        <img class="cta-block__tree" src="{{ url('/assets/img/tree.svg') }}" alt="" aria-hidden="true" loading="lazy" width="224" height="224">
+        <span class="eyebrow eyebrow--light">Запис на прийом</span>
+        <h2 class="h2">{{ title }}</h2>
+        <p>{% if text %}{{ text|fix }}{% else %}Залиште номер телефону — адміністратор зателефонує, відповість на запитання та підбере зручний час і лікаря.{% endif %}</p>
+        <div class="cta-block__photo">
+          {{ img('/static/assets/img/' + b + '/about/contact_small.webp', 'Адміністратор «Медлюкс»', sizes='64px') }}
+          <p><b>Зручніше зателефонувати?</b><br>Адміністратори на зв’язку в робочі години клініки.</p>
+        </div>
+        <div class="cta-block__contacts">
+          {% for k in (['dentistry', 'medpractice'] if b == 'dentistry' else ['medpractice', 'dentistry']) %}
+          <a href="{{ BR[k].phone_href }}"><span><small>{{ BR[k].name }}</small>{{ BR[k].phone }}</span>{{ ico('phone') }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="cta-block__form">
+        <h3>Онлайн-запис</h3>
+        <p>Займе менше хвилини. Ми передзвонимо, щоб підтвердити запис.</p>
+        {{ lead_form('cta-form', branch=b, service=service, doctor=doctor) }}
+      </div>
+    </div>
+  </div>
+</section>
+{%- endmacro %}
+
+{# ---------- locations ---------- #}
+{% macro locations(accent='medpractice') -%}
+<div class="locations">
+  {% for k in ['medpractice', 'dentistry'] %}
+  {% set B = BR[k] %}
+  <article class="loc{% if k == accent %} loc--accent{% endif %} reveal" style="--d: {{ loop.index0 * 0.08 }}s">
+    <div class="loc__top">
+      <div>
+        <span class="status" data-schedule='{{ B.schedule|tojson_ }}'>Графік роботи</span>
+        <h3 class="mt-s">{{ B.full }}</h3>
+      </div>
+    </div>
+    <a class="loc__phone" href="{{ B.phone_href }}">{{ B.phone }}</a>
+    <div class="loc__addr">
+      {% for a in B.addresses %}<a href="{{ a.map }}" target="_blank" rel="noopener">{{ ico('pin') }}<div>{{ a.street }}<span>{{ a.city }}</span></div></a>{% endfor %}
+    </div>
+    <dl class="loc__hours">{% for h in B.hours %}<dt>{{ h[0] }}</dt><dd>{{ h[1] }}</dd>{% endfor %}</dl>
+    <div class="loc__social">
+      <a href="{{ B.viber }}">{{ ico('viber') }} Viber</a>
+      <a href="{{ B.instagram }}" target="_blank" rel="noopener">{{ ico('instagram') }} Instagram</a>
+      <a href="{{ B.facebook }}" target="_blank" rel="noopener">{{ ico('facebook') }} Facebook</a>
+    </div>
+  </article>
+  {% endfor %}
+  {% set F = S.frankivsk %}
+  <article class="loc reveal" style="--d: .16s">
+    <div>
+      <span class="status">Філія</span>
+      <h3 class="mt-s">«Медлюкс» в Івано-Франківську</h3>
+    </div>
+    <a class="loc__phone" href="{{ F.phone_href }}">{{ F.phone }}</a>
+    <div class="loc__addr"><a href="{{ F.map }}" target="_blank" rel="noopener">{{ ico('pin') }}<div>{{ F.street }}<span>{{ F.city }}</span></div></a></div>
+    <dl class="loc__hours">{% for h in F.hours %}<dt>{{ h[0] }}</dt><dd>{{ h[1] }}</dd>{% endfor %}</dl>
+    <div class="loc__social">
+      <a href="{{ F.website }}" target="_blank" rel="noopener">{{ ico('external') }} Сайт філії</a>
+      <a href="{{ F.instagram }}" target="_blank" rel="noopener">{{ ico('instagram') }} Instagram</a>
+      <a href="{{ F.facebook }}" target="_blank" rel="noopener">{{ ico('facebook') }} Facebook</a>
+    </div>
+  </article>
+</div>
+{%- endmacro %}
+
+{# ---------- content blocks (service pages etc.) ---------- #}
+{% macro blocks(list, grid=True) -%}
+{% for bl in list %}
+  {% if bl.t == 'p' %}<p{% if bl.note %} class="note"{% endif %}>{{ bl.html|fix }}</p>
+  {% elif bl.t == 'ul' %}
+    {% set short = (bl['items']|map('length')|sum) / (bl['items']|length) < 95 %}
+    <ul class="checks{% if grid and short and bl['items']|length >= 4 %} checks--grid{% endif %}">{% for it in bl['items'] %}<li>{{ it|fix }}</li>{% endfor %}</ul>
+  {% elif bl.t == 'h3' or bl.t == 'h' %}<h3 class="h3">{{ bl.text }}</h3>
+  {% elif bl.t == 'gallery' %}<div class="content-gallery">{% for im in bl.img %}{{ img(im.src, im.alt, sizes='(max-width: 720px) 50vw, 380px') }}{% endfor %}</div>
+  {% endif %}
+{% endfor %}
+{%- endmacro %}
+
+{% macro breadcrumbs(items) -%}
+<nav aria-label="Навігаційний ланцюжок">
+  <ol class="crumbs">
+    <li><a href="{{ url('/') }}">Головна</a></li>
+    {% for it in items %}
+    {% if loop.last %}<li aria-current="page">{{ it[0] }}</li>{% else %}<li><a href="{{ url(it[1]) }}">{{ it[0] }}</a></li>{% endif %}
+    {% endfor %}
+  </ol>
+</nav>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"{{ page_url('/') }}"}{% for it in items %},{"@type":"ListItem","position":{{ loop.index + 1 }},"name":{{ it[0]|tojson_ }}{% if it[1] %},"item":"{{ page_url(it[1]) }}"{% endif %}}{% endfor %}]}</script>
+{%- endmacro %}

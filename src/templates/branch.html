@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, book_btn, svc_card, doc_card, review, cta_block, locations, blocks, breadcrumbs with context %}
+{% block head %}
+<link rel="preload" as="image" href="{{ url('/assets/' + BR[branch].hero_video + '-poster.webp') }}" fetchpriority="high">
+{% endblock %}
+{% block main %}
+{% set B = BR[branch] %}
+<section class="phero">
+  <div class="container">
+    <div class="phero__grid">
+      <div class="phero__copy">
+        {{ breadcrumbs([(B.name, None)]) }}
+        <h1 class="phero__title">{{ B.name }} <span>«Медлюкс»</span></h1>
+        <p class="phero__lead">{{ B.tagline }}.</p>
+        <div class="phero__meta">
+          <span class="chip chip--soft"><span class="status" data-schedule='{{ B.schedule|tojson_ }}'>{{ B.hours[0][0] }} {{ B.hours[0][1] }}</span></span>
+          {% for ad in B.addresses %}<a class="chip" href="{{ ad.map }}" target="_blank" rel="noopener">{{ ico('pin') }} {{ ad.street }}</a>{% endfor %}
+        </div>
+        <div class="phero__actions">
+          {{ book_btn('Записатися на прийом', branch=branch, cls='btn--lg') }}
+          <a class="btn btn--outline btn--lg" href="{{ B.phone_href }}">{{ ico('phone') }} {{ B.phone }}</a>
+        </div>
+      </div>
+      <div class="phero__media">
+        <video muted loop playsinline preload="none" poster="{{ url('/assets/' + B.hero_video + '-poster.webp') }}" data-src="{{ url('/assets/' + B.hero_video + '.mp4') }}" aria-label="Відеоогляд: {{ B.full }}"></video>
+        <button class="video-toggle" type="button" aria-label="Зупинити відео" hidden>{{ ico('pause', 'i-pause') }}{{ ico('play', 'i-play') }}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- about -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="split split--top">
+      <div class="split__media reveal">{{ img(a.about_image, B.full + ' в Коломиї', sizes='(max-width: 960px) 100vw, 50vw') }}</div>
+      <div class="reveal" style="--d:.08s">
+        <span class="eyebrow">Про нас</span>
+        <div class="prose">
+          {% set ab = a.about_blocks[1:] if a.about_blocks and a.about_blocks[0].t == 'h' else a.about_blocks %}
+          {% for bl in ab %}
+            {% if bl.t == 'p' %}<p{% if loop.first %} class="lead-p"{% endif %}>{{ bl.html|fix }}</p>
+            {% elif bl.t == 'h' %}<h3 class="h3" style="margin-top:1.6em">{{ bl.text }}</h3>
+            {% elif bl.t == 'ul' %}<ul class="checks">{% for it in bl['items'] %}<li>{{ it|fix }}</li>{% endfor %}</ul>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="stat-row mt-l">
+      {% for s in a.stats %}<div class="stat"><strong data-count="{{ s.value }}">{{ s.value }}</strong><span>{{ s.label }}</span></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- advantages -->
+<section class="section band">
+  <img class="band__tree" src="{{ url('/assets/img/tree.svg') }}" alt="" aria-hidden="true" loading="lazy" width="224" height="224">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow eyebrow--light">Наші переваги</span>
+      <h2 class="h2">{{ 'Що отримує пацієнт медпрактики' if branch == 'medpractice' else 'Стоматологія, якій можна довіряти' }}</h2>
+    </div>
+    <div class="adv">
+      <div class="adv__tabs" role="tablist" aria-label="Переваги" aria-orientation="vertical">
+        {% for ad in a.advantages %}
+        <button class="adv__tab" role="tab" type="button" id="adv-t{{ loop.index }}" aria-controls="adv-p{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}><span class="n">0{{ loop.index }}</span>{{ ad.tab }}</button>
+        {% endfor %}
+      </div>
+      <div>
+        {% for ad in a.advantages %}
+        <div class="adv__panel" role="tabpanel" id="adv-p{{ loop.index }}" aria-labelledby="adv-t{{ loop.index }}"{% if not loop.first %} hidden{% endif %}>
+          <div>
+            <h3>{{ ad.title }}</h3>
+            <div class="prose">{{ blocks(ad.blocks, grid=False) }}</div>
+          </div>
+          {{ img(ad.img, ad.alt, sizes='(max-width: 1000px) 360px, 300px') }}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- services -->
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="eyebrow">Послуги</span>
+        <h2 class="h2">{{ services|length }} {{ plural(services|length, 'напрям', 'напрями', 'напрямів') }} {{ 'медицини' if branch == 'medpractice' else 'стоматології' }}</h2>
+      </div>
+      <p>Оберіть напрям — на сторінці є опис, симптоми, з якими варто звернутися, ціни та запис.</p>
+    </div>
+    {% set n_cards = services|length + (1 if branch == 'medpractice' else 0) %}<div class="svc-grid{% if n_cards % 3 == 0 and n_cards % 4 != 0 %} svc-grid--3{% endif %}">
+      {% for sv in services %}{{ svc_card(sv) }}{% endfor %}
+      {% if branch == 'medpractice' %}
+      <a class="svc-card svc-card--ext" href="{{ S.lab_url }}" target="_blank" rel="noopener">
+        <div class="svc-card__img">{{ img('/static/assets/img/medpractice/treatments/analysis/analysis_small.webp', 'Аналізи в «Медлюкс»', sizes='(max-width: 640px) 100vw, 25vw') }}</div>
+        <div class="svc-card__body"><div><span class="svc-card__name">Аналізи</span><span class="svc-card__price">Лабораторія «Медлюкс»</span></div><span class="svc-card__arrow">{{ ico('external') }}</span></div>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- team -->
+<section class="section section--bg" data-rail>
+  <div class="container">
+    <div class="split split--top">
+      <div class="section-head" style="margin:0">
+        <span class="eyebrow">Команда «Медлюкс»</span>
+        <h2 class="h2">{{ 'Лікарі, які дбають про вас' if branch == 'medpractice' else 'Стоматологи, яким довіряють усмішки' }}</h2>
+      </div>
+      <div class="prose">{{ blocks(a.team_blocks, grid=False) }}</div>
+    </div>
+    <div class="flex-between mt-l" style="margin-bottom:24px">
+      <a class="link-arrow" href="{{ url('/' + branch + '/doctors/') }}">Уся команда {{ ico('arrow-right') }}</a>
+      <div class="rail-controls">
+        <button class="icon-btn" type="button" data-rail-prev aria-label="Попередні">{{ ico('arrow-left') }}</button>
+        <button class="icon-btn" type="button" data-rail-next aria-label="Наступні">{{ ico('arrow-right') }}</button>
+      </div>
+    </div>
+    <div class="team-rail">
+      {% for m in team if m.photo_info %}{{ doc_card(m) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- why us -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Чому ми?</span>
+      <h2 class="h2">{{ a.why|length }} {{ plural(a.why|length, 'причина', 'причини', 'причин') }} обрати «Медлюкс»</h2>
+    </div>
+    <div class="why{% if a.why|length % 3 == 0 %} why--3{% endif %}">
+      {% for wy in a.why %}<div class="why__item reveal" style="--d:{{ (loop.index0 % 4) * 0.06 }}s"><span class="why__n">{{ '%02d' % loop.index }}</span><h3>{{ wy.title }}</h3><p>{{ wy.text }}</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- gallery -->
+<section class="section section--flush">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div><span class="eyebrow">Фотогалерея</span><h2 class="h2">Як виглядає {{ 'медпрактика' if branch == 'medpractice' else 'стоматологія' }}</h2></div>
+      <p>Натисніть на фото, щоб переглянути всі {{ a.gallery|length }}.</p>
+    </div>
+    <div class="mosaic">
+      {% for g in a.gallery %}<a href="{{ imgsrc(g.src) }}" data-lightbox="gal"{% if loop.index > 8 %} hidden{% endif %}>{{ img(g.src, g.alt if g.alt != 'Фото стоматології Медлюкс' else 'Стоматологія «Медлюкс» — фото ' ~ loop.index, sizes='(max-width: 860px) 50vw, 25vw') }}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- reviews -->
+<section class="section section--bg">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Відгуки</span>
+      <h2 class="h2">Пацієнти про {{ 'медпрактику' if branch == 'medpractice' else 'стоматологію' }}</h2>
+    </div>
+    <div class="reviews">{% for r in a.reviews %}{{ review(r, branch) }}{% endfor %}</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Контакти</span><h2 class="h2">Як нас знайти</h2></div>
+    {{ locations(branch) }}
+  </div>
+</section>
+
+{{ cta_block(branch, 'Запишіться до ' + ('лікаря «Медлюкс»' if branch == 'medpractice' else 'стоматолога «Медлюкс»')) }}
+{% endblock %}

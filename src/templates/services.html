@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, book_btn, svc_card, cta_block, breadcrumbs with context %}
+{% block main %}
+{% set B = BR[branch] %}
+<section class="phero phero--simple">
+  <div class="container">
+    <div class="phero__grid">
+      <div class="phero__copy">
+        {{ breadcrumbs([(B.name, '/' + branch + '/about/'), ('Послуги', None)]) }}
+        <h1 class="phero__title">Послуги <span>{{ 'медичної практики' if branch == 'medpractice' else 'стоматології' }} «Медлюкс»</span></h1>
+        <p class="phero__lead">{% if branch == 'medpractice' %}Ми пропонуємо широкий спектр медичних послуг для діагностики та контролю стану здоров’я пацієнтів — від консультацій профільних лікарів до хірургії одного дня.{% else %}Від профілактичних оглядів, лікування карієсу та професійної гігієни — до вирівнювання зубів, протезування та імплантації.{% endif %}</p>
+        <div class="phero__actions">
+          {{ book_btn('Записатися на прийом', branch=branch, cls='btn--lg') }}
+          <a class="btn btn--outline btn--lg" href="{{ url('/' + branch + '/prices/') }}">{{ ico('tag') }} Усі ціни</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section--flush">
+  <div class="container">
+    {% set n_cards = services|length + (1 if branch == 'medpractice' else 0) %}<div class="svc-grid{% if n_cards % 3 == 0 and n_cards % 4 != 0 %} svc-grid--3{% endif %}">
+      {% for sv in services %}{{ svc_card(sv) }}{% endfor %}
+      {% if branch == 'medpractice' %}
+      <a class="svc-card svc-card--ext" href="{{ S.lab_url }}" target="_blank" rel="noopener">
+        <div class="svc-card__img">{{ img('/static/assets/img/medpractice/treatments/analysis/analysis_small.webp', 'Аналізи в «Медлюкс»', sizes='(max-width: 640px) 100vw, 25vw') }}</div>
+        <div class="svc-card__body"><div><span class="svc-card__name">Аналізи</span><span class="svc-card__price">Лабораторія «Медлюкс»</span></div><span class="svc-card__arrow">{{ ico('external') }}</span></div>
+      </a>
+      {% endif %}
+    </div>
+    <div class="callout mt-l">
+      {{ ico('info') }}
+      <p><b>Не знаєте, до якого лікаря звернутися?</b> Залиште заявку — адміністратор розпитає про симптоми та запише до потрібного спеціаліста.</p>
+      <span style="margin-left:auto">{{ book_btn('Отримати консультацію', branch=branch, cls='btn--green btn--sm') }}</span>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Інший напрям</span><h2 class="h2">{{ 'Стоматологія «Медлюкс»' if branch == 'medpractice' else 'Медична практика «Медлюкс»' }}</h2></div>
+    {% set other = 'dentistry' if branch == 'medpractice' else 'medpractice' %}
+    <div class="svc-list">
+      {% for sv in svc_list(other) %}<a class="svc-row" href="{{ url(sv.url) }}">{{ img(sv.small or sv.image, '', sizes='64px') }}<span>{{ sv.name }}</span>{% if sv.min_price %}<small>від {{ fmt_uah(sv.min_price) }} грн</small>{% endif %}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+{{ cta_block(branch) }}
+{% endblock %}

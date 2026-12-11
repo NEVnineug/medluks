@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ico, breadcrumbs with context %}
+{% block main %}
+<section class="section section--tight">
+  <div class="container">
+    {% set h = l.blocks|selectattr('t', 'equalto', 'h1')|list %}
+    {{ breadcrumbs([(h[0].html|striptags_ if h else title, None)]) }}
+    <div class="legal">
+      {% set ns = namespace(first=True) %}
+      {% for bl in l.blocks %}
+        {% if bl.t == 'h1' %}
+          {% if ns.first %}<h1 class="h1">{{ bl.html|striptags_ }}</h1>{% set ns.first = False %}{% else %}<p class="legal-sub"><b>{{ bl.html|striptags_ }}</b></p>{% endif %}
+        {% elif bl.t in ('h2', 'h3') %}<h2>{{ bl.html|striptags_ }}</h2>
+        {% elif bl.t == 'li' %}<p>• {{ bl.html|fix }}</p>
+        {% else %}<p>{{ bl.html|fix }}</p>{% endif %}
+      {% endfor %}
+      <p class="mt-m"><a class="link-arrow" href="{{ url('/') }}">{{ ico('arrow-left') }} На головну сторінку</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}
