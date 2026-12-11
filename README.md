@@ -3,6 +3,8 @@
 Новий сайт медичної практики та стоматології «Медлюкс» (Коломия) на основі контенту https://medluks.com.
 Збирається статичним генератором на Python і Jinja2. Готовий сайт лежить у `docs/` і може обслуговуватися будь-яким статичним хостингом (GitHub Pages, Nginx, Netlify, Cloudflare Pages).
 
+Превʼю: https://nevnineug.github.io/medluks/. Його публікує workflow `.github/workflows/static.yml` при кожному push у `main`: він вивантажує вміст `docs/`, тож перед комітом перезберіть сайт.
+
 ## Структура
 
 ```
@@ -30,7 +32,7 @@ pip install jinja2 markupsafe
 python3 tools/build.py
 ```
 
-Ця команда робить preview-збірку: сайт отримує `noindex`, `robots.txt` забороняє індексацію, а посилання розраховані на адресу на кшталт `https://<user>.github.io/medluks/`. Базовий шлях для сторінки 404 задається змінною `SITE_BASE` (за замовчуванням `/medluks/`).
+Ця команда робить preview-збірку: сайт отримує `noindex`, `robots.txt` забороняє індексацію, а посилання розраховані на адресу https://nevnineug.github.io/medluks/. Базовий шлях для сторінки 404 задається змінною `SITE_BASE` (за замовчуванням `/medluks/`).
 
 ```bash
 python3 tools/build.py --prod
